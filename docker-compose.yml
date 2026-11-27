@@ -1,0 +1,8 @@
+services:
+  lighting-cue:
+    build: .
+    image: theater-lighting-cue:latest
+    container_name: theater-lighting-cue
+    ports:
+      - "8000:8000"
+    restart: unless-stopped

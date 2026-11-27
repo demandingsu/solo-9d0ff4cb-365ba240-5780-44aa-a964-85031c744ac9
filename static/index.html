@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>剧场灯光走台</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>剧场灯光走台</h1>
+  <p class="sub">从全灭开始播放 · 线性淡变 · 淡变交接 · 任意拖动 · 临时固定单灯</p>
+</header>
+
+<section class="panel transport">
+  <div class="transport-row">
+    <button id="playBtn" class="primary" type="button">▶ 播放</button>
+    <button id="stopBtn" type="button">⏹ 归零</button>
+    <span class="clock"><span id="timeNow">0.0</span> s / <span id="timeMax">25.0</span> s</span>
+    <button id="resetCuesBtn" class="ghost" type="button">恢复内置提示表</button>
+  </div>
+  <div class="timeline-wrap">
+    <div id="cueMarkers" class="cue-markers"></div>
+    <input id="seek" type="range" min="0" max="25" step="0.1" value="0">
+  </div>
+</section>
+
+<section class="panel">
+  <h2>灯具状态（点击「固定」可在试灯时临时锁定亮度）</h2>
+  <div id="lights" class="lights"></div>
+</section>
+
+<section class="panel">
+  <div class="cue-head">
+    <h2>提示表（目标亮度 0–100，留空表示本提示不改变该灯；时间/淡变单位：秒）</h2>
+    <button id="addCueBtn" class="ghost" type="button">＋ 新增提示</button>
+  </div>
+  <div class="table-scroll">
+    <table id="cueTable">
+      <thead>
+        <tr>
+          <th>提示</th><th>时间</th><th>淡变时长</th>
+          <th class="lvl">L1</th><th class="lvl">L2</th><th class="lvl">L3</th><th class="lvl">L4</th>
+          <th>操作</th>
+        </tr>
+      </thead>
+      <tbody id="cueBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>空格键 = 播放/暂停；改动任一提示立即按新提示重算当前时刻；固定的灯在播放与拖动中保持亮度，解除后立即回到当前时刻应有亮度。</p>
+</footer>
+
+<script src="js/engine.js"></script>
+<script src="js/default-cues.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
